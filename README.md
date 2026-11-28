@@ -18,7 +18,9 @@ python manage.py run
 
 Open http://127.0.0.1:5000 — SSR auth shell; scenario JSON under `/api` and OpenAPI at `/docs`.
 
-## Seeded API accounts
+## Local-development seeded API accounts (never production)
+
+These fixed-password examples are intentionally available ONLY when running in development. Production disables this seeding. See [Task #55 deployment runbook](docs/TASK55_PRODUCTION_RUNBOOK.md) for private production demonstration accounts.
 
 | Email | Password | Role |
 | --- | --- | --- |

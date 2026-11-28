@@ -27,6 +27,9 @@ def cmd_init(args: argparse.Namespace) -> None:
     from app.config import get_settings
     from app.database import drop_all, ensure_db_and_tables
 
+    if args.drop and get_settings().env.lower() in {"production", "prod"}:
+        raise SystemExit("Refusing to drop production tables; use --no-drop")
+
     _ensure_models_loaded()
     if args.drop:
         print("Dropping all tables…")

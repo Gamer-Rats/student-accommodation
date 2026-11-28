@@ -16,10 +16,22 @@ logger = logging.getLogger(__name__)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    from app.seed import seed
+    from app.database import ensure_db_and_tables
 
-    # First boot on Render often races the free Postgres instance.
-    seed(reset=False)
+    # Production has no fixed-password demo users.
+    settings = get_settings()
+    if settings.env.lower() in {"production", "prod"}:
+        if (len(settings.secret_key) < 32 or
+                settings.secret_key == "YouShouldChangeThisSecretKeyToSomethingLongAndRandom"):
+            raise RuntimeError("Configure a private, strong production SECRET_KEY")
+        if settings.database_uri.startswith("sqlite"):
+            raise RuntimeError("Production requires a persistent PostgreSQL database")
+        ensure_db_and_tables()
+        from app.production_bootstrap import bootstrap_users_from_environment
+        bootstrap_users_from_environment()
+    else:
+        from app.seed import seed
+        seed(reset=False)
     yield
 
 
