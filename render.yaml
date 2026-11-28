@@ -11,7 +11,7 @@ services:
     plan: free
     region: oregon
     buildCommand: pip install -r requirements.txt
-    startCommand: python manage.py init --no-drop && python manage.py run --host 0.0.0.0 --port $PORT
+    startCommand: python manage.py init --no-drop --no-seed && python manage.py run --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
     envVars:
       - key: PYTHON_VERSION
@@ -25,7 +25,11 @@ services:
       - key: SECRET_KEY
         generateValue: true
       - key: CONFIG_PASSWORD
-        generateValue: true
+        value: ""
+      # One-time demo users: provide this as a PRIVATE Render environment variable.
+      # Clear it after initial provisioning.
+      - key: BOOTSTRAP_USERS_JSON
+        sync: false
 
 databases:
   - name: student-accommodation-db

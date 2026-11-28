@@ -43,7 +43,11 @@ _SESSION_KEY = "config_panel_unlocked"
 
 
 def _panel_enabled() -> bool:
-    return bool(get_settings().config_password)
+    settings = get_settings()
+    return (
+        settings.env.lower() not in {"production", "prod"}
+        and bool(settings.config_password)
+    )
 
 
 def _password_matches(provided: str, expected: str) -> bool:

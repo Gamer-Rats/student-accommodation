@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from sqlmodel import Session, select
 
+from app.config import get_settings
+
 from app.database import drop_all, engine, ensure_db_and_tables
 from app.models.listing import Listing
 from app.models.user import User
@@ -44,6 +46,10 @@ USERS = [
 
 
 def seed(*, reset: bool = False) -> None:
+    # Development fixtures contain well-known public passwords.
+    if get_settings().env.lower() in {"production", "prod"}:
+        raise RuntimeError("Default demo seeding is disabled in production")
+
     import app.models  # noqa: F401
 
     if reset:
