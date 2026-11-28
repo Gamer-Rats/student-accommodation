@@ -108,7 +108,7 @@ def test_student_sees_student_navigation(navigation_setup):
     client, set_role = navigation_setup
     set_role("student")
 
-    response = client.get("/app")
+    response = client.get("/app/home")
 
     assert response.status_code == 200
 
@@ -128,7 +128,7 @@ def test_landlord_sees_landlord_navigation(navigation_setup):
     client, set_role = navigation_setup
     set_role("landlord")
 
-    response = client.get("/app")
+    response = client.get("/app/home")
 
     assert response.status_code == 200
 
@@ -168,11 +168,11 @@ def test_student_home_link(navigation_setup):
     client, set_role = navigation_setup
     set_role("student")
 
-    response = client.get("/app")
+    response = client.get("/app/home")
     nav = navigation_html(response)
 
     assert re.search(
-        r'href="[^"]*/app"',
+        r'href="[^"]*/app/home"',
         nav,
     )
 
@@ -181,11 +181,11 @@ def test_landlord_home_link(navigation_setup):
     client, set_role = navigation_setup
     set_role("landlord")
 
-    response = client.get("/app")
+    response = client.get("/app/home")
     nav = navigation_html(response)
 
     assert re.search(
-        r'href="[^"]*/app"',
+        r'href="[^"]*/app/home"',
         nav,
     )
 
@@ -198,7 +198,7 @@ def test_admin_home_link(navigation_setup):
     nav = navigation_html(response)
 
     assert re.search(
-        r'href="[^"]*/admin"',
+        r'href="[^"]*/app/home"',
         nav,
     )
 

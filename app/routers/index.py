@@ -1,7 +1,7 @@
 from fastapi import Request
 from fastapi.responses import HTMLResponse
 
-from app.dependencies.auth import IsUserLoggedIn, get_current_user, is_admin
+from app.dependencies.auth import IsUserLoggedIn
 from app.dependencies.session import SessionDep
 from . import router, templates
 
@@ -14,11 +14,7 @@ async def index_view(
 ):
     app_home = request.url_for("login_view")
     if user_logged_in:
-        user = await get_current_user(request, db)
-        if await is_admin(user):
-            app_home = request.url_for("admin_home_view")
-        else:
-            app_home = request.url_for("user_home_view")
+        app_home = request.url_for("user_home_view")
 
     return templates.TemplateResponse(
         request=request,

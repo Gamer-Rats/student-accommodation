@@ -213,7 +213,7 @@ def test_valid_login_token_allows_authentication(
     )
 
     assert response.status_code == 303
-    assert response.headers["location"].endswith("/app")
+    assert response.headers["location"].endswith("/app/home")
     assert "access_token" in response.cookies
 
 

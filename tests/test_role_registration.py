@@ -149,7 +149,7 @@ def test_student_signup_records_unverified_claim(
     )
 
     assert login.status_code == 303
-    assert login.headers["location"].endswith("/app")
+    assert login.headers["location"].endswith("/app/home")
 
 
 def test_incoming_signup_has_pending_claim_not_provisional_privilege(

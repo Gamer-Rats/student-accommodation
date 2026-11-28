@@ -139,8 +139,8 @@ def accessibility_setup(monkeypatch):
 @pytest.mark.parametrize(
     "role,path",
     [
-        ("student", "/app"),
-        ("landlord", "/app"),
+        ("student", "/app/home"),
+        ("landlord", "/app/home"),
         ("admin", "/admin"),
     ],
 )
@@ -174,8 +174,8 @@ def test_skip_link_and_main_landmark(
 @pytest.mark.parametrize(
     "role,path",
     [
-        ("student", "/app"),
-        ("landlord", "/app"),
+        ("student", "/app/home"),
+        ("landlord", "/app/home"),
         ("admin", "/admin"),
     ],
 )
@@ -212,7 +212,7 @@ def test_mobile_navigation_has_accessible_toggle(
 def test_accessibility_stylesheet_is_loaded(
     accessibility_setup,
 ):
-    response = accessibility_setup["client"].get("/app")
+    response = accessibility_setup["client"].get("/app/home")
 
     assert response.status_code == 200
     assert "css/accessibility.css" in response.text
