@@ -1,0 +1,99 @@
+{% extends "authenticated-base.html" %}
+{% block title %}Home · NestLink{% endblock %}
+
+{% block external_css %}
+{{ super() }}
+<link rel="stylesheet" href="{{ url_for('static', path='css/home.css') }}">
+{% endblock %}
+
+{% block subpage_content %}
+<div class="nl-home">
+  {% if user.role == 'student' %}
+    <section class="nl-hero" aria-labelledby="home-heading">
+      <div class="nl-hero-body">
+        <p class="nl-eyebrow"><span class="nl-eyebrow-dot" aria-hidden="true"></span> STUDENT HOME</p>
+        <h1 id="home-heading">Your next chapter starts <em>here.</em></h1>
+        <p class="nl-intro">Find a place that fits your student life. Explore accommodation near campus, compare essentials, and connect directly with landlords.</p>
+        <div class="nl-hero-actions">
+          <a class="nl-button nl-button-light" href="{{ url_for('student_listings_view') }}">Browse accommodation <span aria-hidden="true">↗</span></a>
+          <a class="nl-button nl-button-outline" href="#how-it-works">How it works</a>
+        </div>
+      </div>
+      <div class="nl-scene" aria-hidden="true">
+        <div class="nl-scene-orbit nl-scene-orbit-one"></div>
+        <div class="nl-scene-orbit nl-scene-orbit-two"></div>
+        <div class="nl-building">
+          <div class="nl-building-roof"></div>
+          <div class="nl-building-windows"><span></span><span></span><span></span><span></span></div>
+          <div class="nl-building-door"></div>
+        </div>
+        <div class="nl-scene-label">Find your place <span>✦</span></div>
+      </div>
+    </section>
+
+    <div class="nl-section-heading">
+      <div><p class="nl-section-kicker">GET STARTED</p><h2>Everything you need, one place.</h2></div>
+      <p>Simple steps from finding a listing to starting the conversation.</p>
+    </div>
+    <div class="nl-card-grid">
+      <a class="nl-feature-card" href="{{ url_for('student_listings_view') }}">
+        <span class="nl-card-icon" aria-hidden="true">⌕</span>
+        <span class="nl-card-title">Explore listings <span aria-hidden="true">↗</span></span>
+        <span class="nl-card-description">Browse available properties near campus, with prices, location and amenities.</span>
+        <span class="nl-card-action">View accommodation <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="nl-feature-card" href="{{ url_for('student_listings_view') }}">
+        <span class="nl-card-icon" aria-hidden="true">≡</span>
+        <span class="nl-card-title">Find your fit <span aria-hidden="true">↗</span></span>
+        <span class="nl-card-description">Filter by area, monthly budget and amenities so you can focus on the options that matter.</span>
+        <span class="nl-card-action">Search by filters <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="nl-feature-card" href="{{ url_for('student_listings_view') }}">
+        <span class="nl-card-icon" aria-hidden="true">✉</span>
+        <span class="nl-card-title">Ask a landlord <span aria-hidden="true">↗</span></span>
+        <span class="nl-card-description">Open an active listing, review the details and send an inquiry to its landlord.</span>
+        <span class="nl-card-action">Find a listing to contact <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
+    <section class="nl-how" id="how-it-works" aria-labelledby="how-heading">
+      <div><p class="nl-section-kicker">YOUR JOURNEY</p><h2 id="how-heading">A clearer way to find housing.</h2><p>Listings go through administrator review before landlords can activate them for students.</p></div>
+      <ol><li><strong>Explore</strong><span>Browse active accommodation near campus.</span></li><li><strong>Compare</strong><span>Review rent, amenities and contact details.</span></li><li><strong>Connect</strong><span>Message the landlord from the listing page.</span></li></ol>
+    </section>
+  {% elif user.role == 'landlord' %}
+    <section class="nl-hero" aria-labelledby="home-heading">
+      <div class="nl-hero-body">
+        <p class="nl-eyebrow"><span class="nl-eyebrow-dot" aria-hidden="true"></span> LANDLORD HOME</p>
+        <h1 id="home-heading">Make your next listing <em>count.</em></h1>
+        <p class="nl-intro">Manage your accommodation, follow verification progress and stay connected with students—all from one place.</p>
+        <div class="nl-hero-actions">
+          <a class="nl-button nl-button-light" href="{{ url_for('landlord_listings_view') }}">Manage my listings <span aria-hidden="true">↗</span></a>
+          <a class="nl-button nl-button-outline" href="{{ url_for('landlord_submit_view') }}">Submit a new listing</a>
+        </div>
+      </div>
+      <div class="nl-scene" aria-hidden="true"><div class="nl-scene-orbit nl-scene-orbit-one"></div><div class="nl-scene-orbit nl-scene-orbit-two"></div><div class="nl-building"><div class="nl-building-roof"></div><div class="nl-building-windows"><span></span><span></span><span></span><span></span></div><div class="nl-building-door"></div></div><div class="nl-scene-label">Your property hub <span>✦</span></div></div>
+    </section>
+    <div class="nl-section-heading"><div><p class="nl-section-kicker">PROPERTY TOOLS</p><h2>All your essentials, together.</h2></div><p>Work through your listings and respond to student interest.</p></div>
+    <div class="nl-card-grid">
+      <a class="nl-feature-card" href="{{ url_for('landlord_submit_view') }}"><span class="nl-card-icon" aria-hidden="true">＋</span><span class="nl-card-title">Add a property <span aria-hidden="true">↗</span></span><span class="nl-card-description">Submit accommodation details for campus administrator review.</span><span class="nl-card-action">Create a listing <span aria-hidden="true">→</span></span></a>
+      <a class="nl-feature-card" href="{{ url_for('landlord_listings_view') }}"><span class="nl-card-icon" aria-hidden="true">⌂</span><span class="nl-card-title">My listings <span aria-hidden="true">↗</span></span><span class="nl-card-description">View listing status and activate or deactivate eligible properties.</span><span class="nl-card-action">Manage properties <span aria-hidden="true">→</span></span></a>
+      <a class="nl-feature-card" href="{{ url_for('landlord_inbox_view') }}"><span class="nl-card-icon" aria-hidden="true">✉</span><span class="nl-card-title">Student inquiries <span aria-hidden="true">↗</span></span><span class="nl-card-description">Read messages from students interested in your accommodation.</span><span class="nl-card-action">Open inbox <span aria-hidden="true">→</span></span></a>
+    </div>
+    <section class="nl-how" aria-labelledby="landlord-help-heading"><div><p class="nl-section-kicker">LISTING LIFECYCLE</p><h2 id="landlord-help-heading">Know what comes next.</h2><p>New properties start pending review. Once approved, you can activate them for eligible students to browse.</p><a class="nl-inline-link" href="{{ url_for('landlord_rejections_view') }}">Review rejection feedback <span aria-hidden="true">→</span></a></div><ol><li><strong>Submit</strong><span>Provide property information.</span></li><li><strong>Review</strong><span>Wait for administrator verification.</span></li><li><strong>Activate</strong><span>Make approved listings available.</span></li></ol></section>
+  {% elif user.role == 'admin' %}
+    <section class="nl-hero" aria-labelledby="home-heading">
+      <div class="nl-hero-body"><p class="nl-eyebrow"><span class="nl-eyebrow-dot" aria-hidden="true"></span> ADMINISTRATOR HOME</p><h1 id="home-heading">Keep every listing <em>accountable.</em></h1><p class="nl-intro">Review accommodation submissions, manage verification decisions and help keep student-visible listings trustworthy.</p><div class="nl-hero-actions"><a class="nl-button nl-button-light" href="{{ url_for('admin_listings_view') }}">Manage all listings <span aria-hidden="true">↗</span></a><a class="nl-button nl-button-outline" href="{{ url_for('admin_listings_view') ~ '?status=pending' }}">Review pending listings</a></div></div>
+      <div class="nl-scene" aria-hidden="true"><div class="nl-scene-orbit nl-scene-orbit-one"></div><div class="nl-scene-orbit nl-scene-orbit-two"></div><div class="nl-building"><div class="nl-building-roof"></div><div class="nl-building-windows"><span></span><span></span><span></span><span></span></div><div class="nl-building-door"></div></div><div class="nl-scene-label">Trusted spaces <span>✦</span></div></div>
+    </section>
+    <div class="nl-section-heading"><div><p class="nl-section-kicker">REVIEW TOOLS</p><h2>Oversight made simple.</h2></div><p>Open the review dashboard and choose the appropriate action for each listing.</p></div>
+    <div class="nl-card-grid">
+      <a class="nl-feature-card" href="{{ url_for('admin_listings_view') ~ '?status=pending' }}"><span class="nl-card-icon" aria-hidden="true">◎</span><span class="nl-card-title">Pending reviews <span aria-hidden="true">↗</span></span><span class="nl-card-description">Inspect submissions awaiting your decision and verify eligible properties.</span><span class="nl-card-action">Open pending queue <span aria-hidden="true">→</span></span></a>
+      <a class="nl-feature-card" href="{{ url_for('admin_listings_view') }}"><span class="nl-card-icon" aria-hidden="true">✓</span><span class="nl-card-title">Listing decisions <span aria-hidden="true">↗</span></span><span class="nl-card-description">Approve, provisionally accept or reject listings with appropriate feedback.</span><span class="nl-card-action">Review all listings <span aria-hidden="true">→</span></span></a>
+      <a class="nl-feature-card" href="{{ url_for('admin_listings_view') ~ '?status=inactive' }}"><span class="nl-card-icon" aria-hidden="true">⛨</span><span class="nl-card-title">Holds &amp; reverification <span aria-hidden="true">↗</span></span><span class="nl-card-description">Review inactive listings that may require hold release or reverification.</span><span class="nl-card-action">Review inactive listings <span aria-hidden="true">→</span></span></a>
+    </div>
+    <section class="nl-how" aria-labelledby="admin-help-heading"><div><p class="nl-section-kicker">VERIFICATION PROCESS</p><h2 id="admin-help-heading">Review with confidence.</h2><p>The State Pattern enforces valid listing transitions, and administrator restrictions prevent premature reactivation.</p></div><ol><li><strong>Assess</strong><span>Examine listing details and location.</span></li><li><strong>Decide</strong><span>Approve, provisionally accept or reject.</span></li><li><strong>Safeguard</strong><span>Use holds and reverification as needed.</span></li></ol></section>
+  {% else %}
+    <section class="nl-hero" aria-labelledby="home-heading"><div class="nl-hero-body"><p class="nl-eyebrow">ACCOUNT HOME</p><h1 id="home-heading">Welcome to <em>NestLink.</em></h1><p class="nl-intro">Your account is signed in. Contact the team if you need a student, landlord or administrator role to access accommodation tools.</p><div class="nl-hero-actions"><a class="nl-button nl-button-light" href="{{ url_for('logout') }}">Sign out <span aria-hidden="true">↗</span></a></div></div></section>
+  {% endif %}
+  <footer class="nl-home-foot"><span>✦ NestLink</span><span>Student accommodation near UWI St. Augustine</span></footer>
+</div>
+{% endblock %}

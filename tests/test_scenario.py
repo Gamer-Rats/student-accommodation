@@ -112,7 +112,7 @@ def test_student_can_follow_listings_link_after_browser_sign_in():
             "stud-dev",
         )
 
-        assert home.url.path == "/local/app"
+        assert home.url.path == "/local/app/home"
 
         listings_url = (
             "http://testserver/local/app/listings"
@@ -168,7 +168,7 @@ def test_admin_can_follow_and_filter_listings_after_browser_sign_in():
             "admin-dev",
         )
 
-        assert home.url.path == "/admin"
+        assert home.url.path == "/app/home"
 
         listings_url = (
             "http://testserver/admin/listings"

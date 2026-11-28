@@ -73,13 +73,8 @@ async def login_action_ajax(
             status_code=status.HTTP_303_SEE_OTHER,
         )
 
-    user = user_repo.get_by_username(username)
-
-    dest = (
-        "admin_home_view"
-        if user and user.role == "admin"
-        else "user_home_view"
-    )
+    # All signed-in roles land on the same role-aware homepage.
+    dest = "user_home_view"
 
     # Generate a fresh token after successful authentication.
     rotate_csrf_token(request)

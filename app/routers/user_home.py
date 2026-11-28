@@ -19,7 +19,7 @@ from .student_messaging import get_message_csrf_token
 from . import router, templates
 
 
-@router.get("/app", response_class=HTMLResponse)
+@router.get("/app/home", response_class=HTMLResponse)
 async def user_home_view(
     request: Request,
     user: AuthDep,
@@ -27,7 +27,7 @@ async def user_home_view(
 ):
     return templates.TemplateResponse(
         request=request,
-        name="app.html",
+        name="home.html",
         context={
             "user": user,
         },
