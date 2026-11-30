@@ -184,3 +184,25 @@ Before submission, confirm that **every screenshot referenced above is actually 
 On 28 November 2026, the live NestLink deployment on Render was tested through 14 browser-based user acceptance scenarios, covering authentication, searching, listing details, messaging, landlord submission and editing, administrator approval and rejection, listing lifecycle transitions, administrator holds/reverification, access restrictions, and validation.
 
 All 14 **core scenarios passed** based on observed responses and the associated screenshot evidence. Two low-severity interface observations remain documented for possible follow-up. The tested application is suitable for acceptance against these scenarios, subject to confirming screenshot files are present in the submitted repository.
+
+## Task #60 — Final UAT Publication and Review Record
+
+This section records the publication and review of the final deployed UAT evidence. It does not replace or repeat the test execution documented above.
+
+| Item | Record |
+|---|---|
+| UAT execution date | 28 November 2026 |
+| Tested release | `979e5efc06d28da533208038465a30300d82810b` |
+| Test outcome | 14 passed, 0 failed, 0 blocked |
+| Supporting evidence | 37 screenshots linked in this report |
+| Outstanding observations | OBS-01 and OBS-02, both low severity and non-blocking |
+| GitHub publication on `main` | **Confirmed** — [Task #59 PR #47](https://github.com/Gamer-Rats/student-accommodation/pull/47) merged on 28 November 2026; [published report](https://github.com/Gamer-Rats/student-accommodation/blob/main/docs/uat/task-59/uat-report.md) |
+| Team review / acknowledgement | **Pending** |
+| Reviewer and role | **Not yet recorded** |
+| Review date | **Not yet recorded** |
+
+**Proposed acceptance statement (for reviewer confirmation):**
+
+> The final deployed UAT report and supporting evidence have been reviewed. All 14 defined core acceptance scenarios passed. The two documented low-severity usability observations do not block acceptance of these tested workflows. Acceptance is limited to the scenarios, environment, and testing scope stated in this report.
+
+**Formal approval status:** Pending reviewer confirmation. Do not mark this statement as approved or signed until an authorized reviewer has actually confirmed it. A team acknowledgement may be documented in the associated pull request or Trello card if a handwritten signature is not required.
