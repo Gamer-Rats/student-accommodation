@@ -564,7 +564,7 @@ def test_nonadmins_cannot_open_admin_pages(
 
     page = admin_browser["client"].get(path)
 
-    assert page.status_code == 401
+    assert page.status_code == 403
 
 
 @pytest.mark.parametrize("role_id", [2, 3])
@@ -583,7 +583,7 @@ def test_nonadmins_cannot_post_admin_actions(
         token,
     )
 
-    assert response.status_code == 401
+    assert response.status_code == 403
 
     assert (
         admin_browser["saved"](listing_id)["status"]

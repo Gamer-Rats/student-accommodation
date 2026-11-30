@@ -694,7 +694,7 @@ def test_non_admin_cannot_use_browser_hold_controls(
         token,
     )
 
-    assert response.status_code == 401
+    assert response.status_code == 403
     assert setup["stored"](listing_id)["admin_hold"] is True
 
 

@@ -1,0 +1,24 @@
+
+{% extends "base.html" %}
+{% block title %}Access Denied - NestLink{% endblock %}
+
+{% block content %}
+<div class="auth-shell">
+  <div class="pane-grid pane-grid--main" aria-hidden="true"></div>
+  <div class="auth-panel">
+    <div class="brand-wordmark">NestLink</div>
+
+    <h1>Access Denied</h1>
+
+    <p class="auth-tagline">
+      You do not have permission to access this page.
+    </p>
+
+    <div class="d-grid">
+      <a class="btn btn-primary btn-lg" href="/">
+        Return to Home
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

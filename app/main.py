@@ -1,3 +1,4 @@
+
 import logging
 from contextlib import asynccontextmanager
 
@@ -21,11 +22,18 @@ async def lifespan(app: FastAPI):
     # Production has no fixed-password demo users.
     settings = get_settings()
     if settings.env.lower() in {"production", "prod"}:
-        if (len(settings.secret_key) < 32 or
-                settings.secret_key == "YouShouldChangeThisSecretKeyToSomethingLongAndRandom"):
-            raise RuntimeError("Configure a private, strong production SECRET_KEY")
+        if (
+            len(settings.secret_key) < 32
+            or settings.secret_key
+            == "YouShouldChangeThisSecretKeyToSomethingLongAndRandom"
+        ):
+            raise RuntimeError(
+                "Configure a private, strong production SECRET_KEY"
+            )
         if settings.database_uri.startswith("sqlite"):
-            raise RuntimeError("Production requires a persistent PostgreSQL database")
+            raise RuntimeError(
+                "Production requires a persistent PostgreSQL database"
+            )
         ensure_db_and_tables()
         from app.production_bootstrap import bootstrap_users_from_environment
         bootstrap_users_from_environment()
@@ -63,7 +71,10 @@ async def recover_uninitialized_db(request: Request, call_next):
         except Exception:
             # Schema exists now but the prior response may still need a refresh.
             if request.method.upper() == "GET":
-                return RedirectResponse(url=str(request.url), status_code=303)
+                return RedirectResponse(
+                    url=str(request.url),
+                    status_code=303,
+                )
             raise
 
 
@@ -77,13 +88,38 @@ async def health():
     }
 
 
+# 401 - User is not authenticated.
 @app.exception_handler(status.HTTP_401_UNAUTHORIZED)
-async def unauthorized_redirect_handler(request: Request, exc: HTTPException):
-    if request.url.path.removeprefix(request.scope.get("root_path", "")).startswith("/api/"):
+async def unauthorized_redirect_handler(
+    request: Request,
+    exc: HTTPException,
+):
+    if request.url.path.removeprefix(
+        request.scope.get("root_path", "")
+    ).startswith("/api/"):
         return await http_exception_handler(request, exc)
+
     return templates.TemplateResponse(
         request=request,
         name="401.html",
+        status_code=exc.status_code,
+    )
+
+
+# 403 - User is authenticated but lacks permission.
+@app.exception_handler(status.HTTP_403_FORBIDDEN)
+async def forbidden_handler(
+    request: Request,
+    exc: HTTPException,
+):
+    if request.url.path.removeprefix(
+        request.scope.get("root_path", "")
+    ).startswith("/api/"):
+        return await http_exception_handler(request, exc)
+
+    return templates.TemplateResponse(
+        request=request,
+        name="403.html",
         status_code=exc.status_code,
     )
 
