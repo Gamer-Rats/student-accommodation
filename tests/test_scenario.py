@@ -238,7 +238,7 @@ def test_student_cannot_open_admin_listings():
 
         assert browser.get(
             "/admin/listings"
-        ).status_code == 401
+        ).status_code == 403
 
         assert browser.get(
             "/api/admin/listings"

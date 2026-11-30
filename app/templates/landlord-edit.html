@@ -12,12 +12,22 @@
     Update your accommodation details before administrator review.
   </p>
 
+  {% if listing.status == "rejected" %}
   <a
     class="btn btn-outline-secondary"
     href="{{ url_for('landlord_rejections_view') }}"
   >
     Back to Rejected Listings
   </a>
+{% else %}
+  <a
+    class="btn btn-outline-secondary"
+    href="{{ url_for('landlord_listings_view') }}"
+  >
+    Back to My Listings
+  </a>
+{% endif %}
+
 </div>
 
 <div class="card mb-4">

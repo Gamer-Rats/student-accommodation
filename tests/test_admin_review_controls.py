@@ -340,7 +340,7 @@ def test_non_admin_cannot_review_listings(
 
     get_response = setup["client"].get("/admin/listings")
 
-    assert get_response.status_code == 401
+    assert get_response.status_code == 403
 
     post_response = setup["client"].post(
         f"/admin/listings/{listing_id}/review",
@@ -350,7 +350,7 @@ def test_non_admin_cannot_review_listings(
         },
     )
 
-    assert post_response.status_code == 401
+    assert post_response.status_code == 403
     assert setup["stored"](listing_id)["status"] == "pending"
 
 

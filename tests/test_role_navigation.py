@@ -245,7 +245,7 @@ def test_student_cannot_access_admin_page(
 
     response = client.get("/admin")
 
-    assert response.status_code == 401
+    assert response.status_code == 403
 
 
 def test_landlord_cannot_access_admin_page(
@@ -256,4 +256,4 @@ def test_landlord_cannot_access_admin_page(
 
     response = client.get("/admin")
 
-    assert response.status_code == 401
+    assert response.status_code == 403

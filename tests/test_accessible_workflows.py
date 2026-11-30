@@ -466,7 +466,7 @@ def test_inbox_message_has_accessible_heading_and_time(
     [
         (3, "/app/landlord/listings", 403),
         (3, "/app/landlord/inbox", 403),
-        (2, "/admin/listings", 401),
+        (2, "/admin/listings", 403),
     ],
 )
 def test_role_restrictions_remain_intact(

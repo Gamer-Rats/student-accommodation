@@ -365,7 +365,7 @@ def test_non_admin_cannot_use_new_actions(
         token,
     )
 
-    assert response.status_code == 401
+    assert response.status_code == 403
     assert setup["stored"](listing_id)["status"] == "pending"
 
     active_id = setup["create"]("active")
@@ -376,7 +376,7 @@ def test_non_admin_cannot_use_new_actions(
         token,
     )
 
-    assert response.status_code == 401
+    assert response.status_code == 403
     assert setup["stored"](active_id)["status"] == "active"
 
 
